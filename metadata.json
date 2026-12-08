@@ -1,0 +1,8 @@
+{
+  "name": "A\u0026A-ENTERPRISE-DBMS",
+  "description": "Imported from GitHub: weekkes-ops/A&A-ENTERPRISE-",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

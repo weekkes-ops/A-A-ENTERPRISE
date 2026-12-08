@@ -1,0 +1,1250 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* ==========================================================
+   SCROLLBAR STYLES
+   ========================================================== */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+/* Scrollbar track & thumb for light theme */
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* ==========================================================
+   GLOBAL LIGHT THEME STYLES
+   ========================================================== */
+
+/* Main canvas reset */
+body {
+  background-color: #f8fafc !important;
+  color: #0f172a !important;
+}
+
+/* White container panels (Cards, modules, sections) */
+.bg-white {
+  background-color: #ffffff !important;
+  border-color: #e2e8f0 !important;
+  color: #0f172a !important;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px -1px rgba(0, 0, 0, 0.05) !important;
+}
+
+/* Secondary light background elements */
+.bg-gray-50, 
+.bg-slate-50, 
+.bg-wood-50 {
+  background-color: #f8fafc !important;
+  color: #334155 !important;
+}
+
+.bg-gray-100, 
+.bg-slate-100, 
+.bg-wood-100, 
+.bg-gray-200, 
+.bg-slate-200, 
+.bg-wood-200,
+.bg-gray-900\/40,
+.bg-wood-900\/40 {
+  background-color: #f1f5f9 !important;
+  color: #0f172a !important;
+}
+
+/* Force dark slate background utility classes to render cleanly in light mode */
+.bg-slate-900,
+.bg-slate-950,
+.bg-slate-800,
+.bg-slate-700,
+.bg-slate-900\/90,
+.bg-slate-900\/80,
+.bg-slate-950\/80,
+.bg-slate-950\/70,
+.bg-slate-950\/60,
+.bg-slate-950\/50,
+.bg-slate-950\/40,
+.bg-slate-950\/30 {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  border-color: #e2e8f0 !important;
+}
+
+/* Light background for backdrop overlays */
+.bg-slate-900\/80.backdrop-blur-md,
+.bg-slate-950\/70.backdrop-blur-sm,
+.fixed.inset-0.bg-slate-900\/80,
+.fixed.inset-0.bg-slate-950\/70 {
+  background-color: rgba(15, 23, 42, 0.4) !important;
+}
+
+/* Mapping of borders to subtle light gray dividers */
+.border,
+.border-t,
+.border-b,
+.border-r,
+.border-l,
+.divide-y > *,
+.border-gray-50,
+.border-gray-100,
+.border-gray-200,
+.border-gray-300,
+.border-wood-100,
+.border-wood-200,
+.border-wood-900,
+.border-slate-100,
+.border-slate-200 {
+  border-color: #e2e8f0 !important;
+}
+
+/* ==========================================================
+   TYPOGRAPHY & CONTRAST SAFETY
+   ========================================================== */
+.text-gray-900,
+.text-gray-800,
+.text-wood-900,
+.text-slate-900,
+.text-gray-700,
+.text-slate-800,
+.text-wood-950,
+.text-slate-950 {
+  color: #0f172a !important; /* Rich crisp dark text */
+}
+
+.text-gray-600, 
+.text-slate-600,
+.text-gray-500,
+.text-gray-400,
+.text-wood-300,
+.text-slate-400,
+.text-slate-500 {
+  color: #475569 !important; /* Readable slate gray */
+}
+
+/* Highlight metrics or labels with warm wood accent */
+.text-wood-800, 
+.text-wood-600 {
+  color: #d97706 !important; /* amber-600 */
+}
+
+/* ==========================================================
+   INPUTS & SELECTION CONTROLS
+   ========================================================== */
+input, 
+select, 
+textarea {
+  background-color: #ffffff !important;
+  border: 1px solid #cbd5e1 !important;
+  color: #0f172a !important;
+  border-radius: 0.75rem !important; /* rounded-xl */
+}
+input:focus, 
+select:focus, 
+textarea:focus {
+  border-color: #d97706 !important; /* amber focus ring */
+  box-shadow: 0 0 0 2px rgba(217, 119, 6, 0.2) !important;
+  outline: none !important;
+}
+input::placeholder, 
+textarea::placeholder {
+  color: #94a3b8 !important;
+}
+
+/* Dropdown options lists */
+option {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+}
+
+/* ==========================================================
+   MODALS AND PORTALS
+   ========================================================== */
+.fixed.inset-0.z-50 .bg-white,
+[role="dialog"] .bg-white,
+.modal-content,
+div[className*="fixed"] div[className*="bg-white"] {
+  background-color: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1) !important;
+  color: #0f172a !important;
+}
+
+/* ==========================================================
+   BUTTONS AND ACCENTS
+   ========================================================== */
+
+.bg-wood-600, 
+.bg-wood-700,
+button.bg-wood-600,
+button.bg-wood-700 {
+  background-color: #d97706 !important; /* amber-600 */
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  border: none !important;
+  box-shadow: 0 2px 8px 0 rgba(217, 119, 6, 0.25) !important;
+  transition: all 0.2s ease-in-out !important;
+}
+.bg-wood-600:hover, 
+.bg-wood-700:hover,
+button.bg-wood-600:hover,
+button.bg-wood-700:hover {
+  background-color: #b45309 !important; /* amber-700 */
+  box-shadow: 0 4px 12px 0 rgba(217, 119, 6, 0.35) !important;
+  transform: translateY(-1px);
+}
+
+/* Badge pills */
+.bg-emerald-50 {
+  background-color: #ecfdf5 !important;
+  border: 1px solid #a7f3d0 !important;
+}
+.text-emerald-800, 
+.text-emerald-700,
+.text-emerald-600 {
+  color: #047857 !important;
+}
+
+.bg-amber-50 {
+  background-color: #fffbeb !important;
+  border: 1px solid #fde68a !important;
+}
+.text-amber-800, 
+.text-amber-700,
+.text-amber-600 {
+  color: #b45309 !important;
+}
+
+.bg-blue-50 {
+  background-color: #eff6ff !important;
+  border: 1px solid #bfdbfe !important;
+}
+.text-blue-800, 
+.text-blue-700,
+.text-blue-600 {
+  color: #1d4ed8 !important;
+}
+
+.bg-red-50 {
+  background-color: #fef2f2 !important;
+  border: 1px solid #fecaca !important;
+}
+.text-red-800, 
+.text-red-700,
+.text-red-600 {
+  color: #b91c1c !important;
+}
+
+.bg-purple-50 {
+  background-color: #faf5ff !important;
+  border: 1px solid #e9d5ff !important;
+}
+.text-purple-800, 
+.text-purple-700,
+.text-purple-600 {
+  color: #6b21a8 !important;
+}
+
+/* Hover effects */
+.hover\:bg-wood-50\/30:hover, 
+.hover\:bg-gray-50:hover, 
+.hover\:bg-slate-50:hover {
+  background-color: #f1f5f9 !important;
+}
+
+.print-only,
+.print-only-block,
+.print-only-inline {
+  display: none !important;
+}
+
+/* ==========================================================
+   REFINE PROFESSIONAL PRINT STYLESHEET (STRICT PURE WHITE BACKGROUND)
+   ========================================================== */
+@media print {
+  /* Set document size and printable margins with optimal vertical clearance */
+  @page {
+    size: A4 portrait;
+    margin: 8mm 10mm !important;
+  }
+
+  /* Reset body and page background */
+  html, body {
+    background-color: #ffffff !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-size: 10.5pt !important;
+    line-height: 1.35 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+    overflow-x: visible !important;
+    overflow-y: visible !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Unconstrain all React root & layout wrappers to prevent half-page viewport clipping */
+  #root,
+  #root > div,
+  main,
+  div[class*="min-h-screen"],
+  div[class*="fixed"] {
+    position: static !important;
+    overflow: visible !important;
+    overflow-x: visible !important;
+    overflow-y: visible !important;
+    width: 100% !important;
+    max-width: none !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    transform: none !important;
+    filter: none !important;
+  }
+
+  /* Hide all regular UI chrome when printing */
+  body * {
+    visibility: hidden;
+  }
+
+  /* By default, suppress all printable areas completely so only the targeted document is displayed */
+  #invoice-print-area,
+  #receipt-print-area,
+  #proforma-print-area,
+  #bulk-print-area,
+  #report-print-area,
+  #financial-ledger-print-area,
+  #financial-voucher-print-area,
+  #dashboard-print-area,
+  #documents-print-area,
+  #document-single-print-area,
+  #inventory-print-area,
+  #customers-print-area,
+  #employees-print-area,
+  #invoices-ledger-print-area,
+  #jobs-print-area,
+  #daily-work-print-area,
+  #settings-print-area,
+  #manual-print-area,
+  #passwords-print-area,
+  #print-area {
+    display: none !important;
+    visibility: hidden !important;
+    height: 0 !important;
+    max-height: 0 !important;
+    overflow: hidden !important;
+  }
+
+  /* ========================================================
+     STRICT PRINT MODE ISOLATION: ONLY THE TARGET DOCUMENT SHOWS
+     ======================================================== */
+
+  /* 1. RECEIPT ONLY MODE */
+  html[data-print-mode="receipt"] #receipt-print-area,
+  html[data-print-mode="receipt"] #receipt-print-area *,
+  body[data-print-mode="receipt"] #receipt-print-area,
+  body[data-print-mode="receipt"] #receipt-print-area * {
+    visibility: visible !important;
+  }
+  html[data-print-mode="receipt"] #receipt-print-area,
+  body[data-print-mode="receipt"] #receipt-print-area {
+    display: block !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  /* 2. INVOICE ONLY MODE */
+  html[data-print-mode="invoice"] #invoice-print-area,
+  html[data-print-mode="invoice"] #invoice-print-area *,
+  body[data-print-mode="invoice"] #invoice-print-area,
+  body[data-print-mode="invoice"] #invoice-print-area * {
+    visibility: visible !important;
+  }
+  html[data-print-mode="invoice"] #invoice-print-area,
+  body[data-print-mode="invoice"] #invoice-print-area {
+    display: block !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  /* 3. PROFORMA ONLY MODE */
+  html[data-print-mode="proforma"] #proforma-print-area,
+  html[data-print-mode="proforma"] #proforma-print-area *,
+  body[data-print-mode="proforma"] #proforma-print-area,
+  body[data-print-mode="proforma"] #proforma-print-area * {
+    visibility: visible !important;
+  }
+  html[data-print-mode="proforma"] #proforma-print-area,
+  body[data-print-mode="proforma"] #proforma-print-area {
+    display: block !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  /* 4. BULK INVOICES / RECEIPTS MODE */
+  html[data-print-mode="bulk-invoices"] #bulk-print-area,
+  html[data-print-mode="bulk-invoices"] #bulk-print-area *,
+  html[data-print-mode="bulk-receipts"] #bulk-print-area,
+  html[data-print-mode="bulk-receipts"] #bulk-print-area *,
+  body[data-print-mode="bulk-invoices"] #bulk-print-area,
+  body[data-print-mode="bulk-invoices"] #bulk-print-area *,
+  body[data-print-mode="bulk-receipts"] #bulk-print-area,
+  body[data-print-mode="bulk-receipts"] #bulk-print-area * {
+    visibility: visible !important;
+  }
+  html[data-print-mode="bulk-invoices"] #bulk-print-area,
+  html[data-print-mode="bulk-receipts"] #bulk-print-area,
+  body[data-print-mode="bulk-invoices"] #bulk-print-area,
+  body[data-print-mode="bulk-receipts"] #bulk-print-area {
+    display: block !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  /* 5. REPORT ONLY MODE */
+  html[data-print-mode="report"] #report-print-area,
+  html[data-print-mode="report"] #report-print-area *,
+  body[data-print-mode="report"] #report-print-area,
+  body[data-print-mode="report"] #report-print-area * {
+    visibility: visible !important;
+  }
+  html[data-print-mode="report"] #report-print-area,
+  body[data-print-mode="report"] #report-print-area {
+    display: block !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  /* 6. FINANCIAL LEDGER & VOUCHER MODES */
+  html[data-print-mode="financial-ledger"] #financial-ledger-print-area,
+  html[data-print-mode="financial-ledger"] #financial-ledger-print-area *,
+  body[data-print-mode="financial-ledger"] #financial-ledger-print-area,
+  body[data-print-mode="financial-ledger"] #financial-ledger-print-area * {
+    visibility: visible !important;
+  }
+  html[data-print-mode="financial-ledger"] #financial-ledger-print-area,
+  body[data-print-mode="financial-ledger"] #financial-ledger-print-area {
+    display: block !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  html[data-print-mode="financial-voucher"] #financial-voucher-print-area,
+  html[data-print-mode="financial-voucher"] #financial-voucher-print-area *,
+  body[data-print-mode="financial-voucher"] #financial-voucher-print-area,
+  body[data-print-mode="financial-voucher"] #financial-voucher-print-area * {
+    visibility: visible !important;
+  }
+  html[data-print-mode="financial-voucher"] #financial-voucher-print-area,
+  body[data-print-mode="financial-voucher"] #financial-voucher-print-area {
+    display: block !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  /* 7. ALL MAIN MENU MODULE PRINT MODES */
+  html[data-print-mode="dashboard"] #dashboard-print-area,
+  html[data-print-mode="dashboard"] #dashboard-print-area *,
+  body[data-print-mode="dashboard"] #dashboard-print-area,
+  body[data-print-mode="dashboard"] #dashboard-print-area * {
+    visibility: visible !important;
+  }
+  html[data-print-mode="dashboard"] #dashboard-print-area,
+  body[data-print-mode="dashboard"] #dashboard-print-area {
+    display: block !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  html[data-print-mode="documents"] #documents-print-area,
+  html[data-print-mode="documents"] #documents-print-area *,
+  body[data-print-mode="documents"] #documents-print-area,
+  body[data-print-mode="documents"] #documents-print-area * {
+    visibility: visible !important;
+  }
+  html[data-print-mode="documents"] #documents-print-area,
+  body[data-print-mode="documents"] #documents-print-area {
+    display: block !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  html[data-print-mode="document-single"] #document-single-print-area,
+  html[data-print-mode="document-single"] #document-single-print-area *,
+  body[data-print-mode="document-single"] #document-single-print-area,
+  body[data-print-mode="document-single"] #document-single-print-area * {
+    visibility: visible !important;
+  }
+  html[data-print-mode="document-single"] #document-single-print-area,
+  body[data-print-mode="document-single"] #document-single-print-area {
+    display: block !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  html[data-print-mode="inventory"] #inventory-print-area,
+  html[data-print-mode="inventory"] #inventory-print-area *,
+  body[data-print-mode="inventory"] #inventory-print-area,
+  body[data-print-mode="inventory"] #inventory-print-area * {
+    visibility: visible !important;
+  }
+  html[data-print-mode="inventory"] #inventory-print-area,
+  body[data-print-mode="inventory"] #inventory-print-area {
+    display: block !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  html[data-print-mode="customers"] #customers-print-area,
+  html[data-print-mode="customers"] #customers-print-area *,
+  body[data-print-mode="customers"] #customers-print-area,
+  body[data-print-mode="customers"] #customers-print-area * {
+    visibility: visible !important;
+  }
+  html[data-print-mode="customers"] #customers-print-area,
+  body[data-print-mode="customers"] #customers-print-area {
+    display: block !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  html[data-print-mode="employees"] #employees-print-area,
+  html[data-print-mode="employees"] #employees-print-area *,
+  body[data-print-mode="employees"] #employees-print-area,
+  body[data-print-mode="employees"] #employees-print-area * {
+    visibility: visible !important;
+  }
+  html[data-print-mode="employees"] #employees-print-area,
+  body[data-print-mode="employees"] #employees-print-area {
+    display: block !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  html[data-print-mode="invoices-ledger"] #invoices-ledger-print-area,
+  html[data-print-mode="invoices-ledger"] #invoices-ledger-print-area *,
+  body[data-print-mode="invoices-ledger"] #invoices-ledger-print-area,
+  body[data-print-mode="invoices-ledger"] #invoices-ledger-print-area * {
+    visibility: visible !important;
+  }
+  html[data-print-mode="invoices-ledger"] #invoices-ledger-print-area,
+  body[data-print-mode="invoices-ledger"] #invoices-ledger-print-area {
+    display: block !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  html[data-print-mode="jobs"] #jobs-print-area,
+  html[data-print-mode="jobs"] #jobs-print-area *,
+  body[data-print-mode="jobs"] #jobs-print-area,
+  body[data-print-mode="jobs"] #jobs-print-area * {
+    visibility: visible !important;
+  }
+  html[data-print-mode="jobs"] #jobs-print-area,
+  body[data-print-mode="jobs"] #jobs-print-area {
+    display: block !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  html[data-print-mode="daily-work"] #daily-work-print-area,
+  html[data-print-mode="daily-work"] #daily-work-print-area *,
+  body[data-print-mode="daily-work"] #daily-work-print-area,
+  body[data-print-mode="daily-work"] #daily-work-print-area * {
+    visibility: visible !important;
+  }
+  html[data-print-mode="daily-work"] #daily-work-print-area,
+  body[data-print-mode="daily-work"] #daily-work-print-area {
+    display: block !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  html[data-print-mode="settings"] #settings-print-area,
+  html[data-print-mode="settings"] #settings-print-area *,
+  body[data-print-mode="settings"] #settings-print-area,
+  body[data-print-mode="settings"] #settings-print-area * {
+    visibility: visible !important;
+  }
+  html[data-print-mode="settings"] #settings-print-area,
+  body[data-print-mode="settings"] #settings-print-area {
+    display: block !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  html[data-print-mode="manual"] #manual-print-area,
+  html[data-print-mode="manual"] #manual-print-area *,
+  body[data-print-mode="manual"] #manual-print-area,
+  body[data-print-mode="manual"] #manual-print-area * {
+    visibility: visible !important;
+  }
+  html[data-print-mode="manual"] #manual-print-area,
+  body[data-print-mode="manual"] #manual-print-area {
+    display: block !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  html[data-print-mode="fuel"] #fuel-print-area,
+  html[data-print-mode="fuel"] #fuel-print-area *,
+  body[data-print-mode="fuel"] #fuel-print-area,
+  body[data-print-mode="fuel"] #fuel-print-area * {
+    visibility: visible !important;
+  }
+  html[data-print-mode="fuel"] #fuel-print-area,
+  body[data-print-mode="fuel"] #fuel-print-area {
+    display: block !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  html[data-print-mode="fuel-single"] #fuel-single-print-area,
+  html[data-print-mode="fuel-single"] #fuel-single-print-area *,
+  body[data-print-mode="fuel-single"] #fuel-single-print-area,
+  body[data-print-mode="fuel-single"] #fuel-single-print-area * {
+    visibility: visible !important;
+  }
+  html[data-print-mode="fuel-single"] #fuel-single-print-area,
+  body[data-print-mode="fuel-single"] #fuel-single-print-area {
+    display: block !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  html[data-print-mode="tools"] #tools-print-area,
+  html[data-print-mode="tools"] #tools-print-area *,
+  body[data-print-mode="tools"] #tools-print-area,
+  body[data-print-mode="tools"] #tools-print-area * {
+    visibility: visible !important;
+  }
+  html[data-print-mode="tools"] #tools-print-area,
+  body[data-print-mode="tools"] #tools-print-area {
+    display: block !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  html[data-print-mode="passwords"] #passwords-print-area,
+  html[data-print-mode="passwords"] #passwords-print-area *,
+  body[data-print-mode="passwords"] #passwords-print-area,
+  body[data-print-mode="passwords"] #passwords-print-area * {
+    visibility: visible !important;
+  }
+  html[data-print-mode="passwords"] #passwords-print-area,
+  body[data-print-mode="passwords"] #passwords-print-area {
+    display: block !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  /* FALLBACK FOR DIRECT/NATIVE PRINT (when no data-print-mode attribute is set) */
+  html:not([data-print-mode]) body:not([data-print-mode]) #receipt-print-area,
+  html:not([data-print-mode]) body:not([data-print-mode]) #receipt-print-area *,
+  html:not([data-print-mode]) body:not([data-print-mode]) #invoice-print-area,
+  html:not([data-print-mode]) body:not([data-print-mode]) #invoice-print-area *,
+  html:not([data-print-mode]) body:not([data-print-mode]) #proforma-print-area,
+  html:not([data-print-mode]) body:not([data-print-mode]) #proforma-print-area *,
+  html:not([data-print-mode]) body:not([data-print-mode]) #bulk-print-area,
+  html:not([data-print-mode]) body:not([data-print-mode]) #bulk-print-area * {
+    visibility: visible !important;
+  }
+  html:not([data-print-mode]) body:not([data-print-mode]) #receipt-print-area,
+  html:not([data-print-mode]) body:not([data-print-mode]) #invoice-print-area,
+  html:not([data-print-mode]) body:not([data-print-mode]) #proforma-print-area,
+  html:not([data-print-mode]) body:not([data-print-mode]) #bulk-print-area {
+    display: block !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  /* Unroll modal overlays containing print area so they start cleanly at page top */
+  .print-modal-container,
+  div:has(> #invoice-print-area),
+  div:has(> #receipt-print-area),
+  div:has(> #document-single-print-area),
+  div:has(> #financial-voucher-print-area),
+  div:has(> #fuel-single-print-area),
+  div:has(> #manual-print-area),
+  div:has(> #print-area),
+  div:has(> #bulk-print-area) {
+    position: static !important;
+    display: block !important;
+    visibility: visible !important;
+    background: transparent !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    inset: auto !important;
+  }
+
+  /* Prevent cross-modal bleed when printing sibling modals */
+  html[data-print-mode="receipt"] .print-modal-container:has(#invoice-print-area),
+  body[data-print-mode="receipt"] .print-modal-container:has(#invoice-print-area),
+  html[data-print-mode="receipt"] div:has(> #invoice-print-area),
+  body[data-print-mode="receipt"] div:has(> #invoice-print-area),
+  html[data-print-mode="invoice"] .print-modal-container:has(#receipt-print-area),
+  body[data-print-mode="invoice"] .print-modal-container:has(#receipt-print-area),
+  html[data-print-mode="invoice"] div:has(> #receipt-print-area),
+  body[data-print-mode="invoice"] div:has(> #receipt-print-area),
+  html[data-print-mode="customers"] div:has(> #receipt-print-area),
+  body[data-print-mode="customers"] div:has(> #receipt-print-area),
+  html[data-print-mode="documents"] div:has(> #document-single-print-area),
+  body[data-print-mode="documents"] div:has(> #document-single-print-area),
+  html[data-print-mode="fuel"] div:has(> #fuel-single-print-area),
+  body[data-print-mode="fuel"] div:has(> #fuel-single-print-area) {
+    display: none !important;
+    visibility: hidden !important;
+    height: 0 !important;
+    overflow: hidden !important;
+  }
+
+  /* Flow the document in natural flow across the full A4 page without viewport clipping */
+  #invoice-print-area,
+  #receipt-print-area,
+  #proforma-print-area,
+  #bulk-print-area,
+  #report-print-area,
+  #financial-ledger-print-area,
+  #financial-voucher-print-area,
+  #dashboard-print-area,
+  #documents-print-area,
+  #document-single-print-area,
+  #inventory-print-area,
+  #customers-print-area,
+  #employees-print-area,
+  #invoices-ledger-print-area,
+  #jobs-print-area,
+  #daily-work-print-area,
+  #settings-print-area,
+  #manual-print-area,
+  #fuel-print-area,
+  #fuel-single-print-area,
+  #tools-print-area,
+  #passwords-print-area,
+  #print-area {
+    position: relative !important;
+    left: auto !important;
+    top: auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 100% !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    background-color: #ffffff !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    overflow: visible !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    page-break-inside: auto !important;
+    break-inside: auto !important;
+  }
+
+  /* Ensure headers for invoice, proforma, and receipt are pinned strictly at the top of page */
+  .proforma-header-container,
+  .invoice-header-container,
+  .receipt-header-container {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+    top: 0 !important;
+  }
+
+  /* Bulk print page items: ensure each invoice or receipt starts at the top of a new page */
+  .bulk-page-item {
+    page-break-after: always !important;
+    break-after: page !important;
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    min-height: auto !important;
+  }
+
+  .bulk-page-item:last-child {
+    page-break-after: auto !important;
+    break-after: auto !important;
+  }
+
+  /* Completely suppress all non-print navigation, sidebars, toolbars, buttons, watermarks and overlays */
+  aside,
+  nav,
+  header:not(.print-header),
+  footer:not(.print-footer),
+  .no-print,
+  [class*="no-print"],
+  .print\:hidden,
+  *[class*="print:hidden"],
+  button:not(.allow-print),
+  select,
+  *[class*="watermark" i],
+  .watermark,
+  .watermark-logo,
+  img[alt*="watermark" i],
+  div[class*="opacity-[0.0" i] {
+    display: none !important;
+    visibility: hidden !important;
+    height: 0 !important;
+    width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* Remove shadows and glowing text effects on print */
+  #invoice-print-area *,
+  #receipt-print-area *,
+  #print-area *,
+  #proforma-print-area *,
+  #bulk-print-area *,
+  #report-print-area *,
+  #financial-ledger-print-area *,
+  #financial-voucher-print-area *,
+  #dashboard-print-area *,
+  #documents-print-area *,
+  #document-single-print-area *,
+  #inventory-print-area *,
+  #customers-print-area *,
+  #employees-print-area *,
+  #invoices-ledger-print-area *,
+  #jobs-print-area *,
+  #daily-work-print-area *,
+  #settings-print-area *,
+  #manual-print-area *,
+  #fuel-print-area *,
+  #fuel-single-print-area *,
+  #tools-print-area *,
+  #passwords-print-area *,
+  .sweds-paper-invoice * {
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  /* Ensure print-area content and containers strictly use clean background */
+  .bg-white,
+  .bg-slate-950,
+  .bg-slate-800,
+  .bg-slate-700,
+  .bg-slate-100,
+  .bg-slate-50,
+  .bg-slate-900\/60,
+  .bg-slate-950\/60,
+  .bg-slate-950\/40,
+  .bg-gray-50,
+  .bg-gray-100,
+  .bg-wood-950,
+  .bg-wood-900,
+  .bg-wood-50,
+  .bg-wood-50\/50,
+  .bg-gray-50\/50,
+  .bg-emerald-50\/30,
+  .bg-emerald-50,
+  .bg-amber-50,
+  .bg-blue-50,
+  .bg-red-50,
+  .bg-purple-50,
+  .sweds-paper-invoice,
+  #invoice-print-area,
+  #receipt-print-area,
+  #proforma-print-area,
+  #bulk-print-area,
+  #report-print-area,
+  #financial-ledger-print-area,
+  #financial-voucher-print-area,
+  #dashboard-print-area,
+  #documents-print-area,
+  #document-single-print-area,
+  #inventory-print-area,
+  #customers-print-area,
+  #employees-print-area,
+  #invoices-ledger-print-area,
+  #jobs-print-area,
+  #daily-work-print-area,
+  #settings-print-area,
+  #manual-print-area,
+  #fuel-print-area,
+  #fuel-single-print-area,
+  #tools-print-area,
+  #passwords-print-area,
+  #print-area {
+    background-color: #ffffff !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    border-color: #cbd5e1 !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  /* Dedicated rules for the invoice summary and total invoice amount cards */
+  .print-footer-summary {
+    display: grid !important;
+    grid-template-columns: repeat(12, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+    padding-top: 8px !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+
+  .print-customer-message-col {
+    grid-column: span 7 / span 7 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+
+  .print-totals-col {
+    grid-column: span 5 / span 5 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-end !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+
+  .print-total-card {
+    display: block !important;
+    visibility: visible !important;
+    border: 2px solid #0f172a !important;
+    border-radius: 3px !important;
+    background-color: #0f172a !important;
+    overflow: hidden !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  .print-total-card-header {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    padding: 9px 12px !important;
+    background-color: #0f172a !important;
+    background: #0f172a !important;
+    color: #ffffff !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .print-total-card-header span,
+  .print-total-card-header strong,
+  .print-total-card-header div {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    font-weight: 900 !important;
+  }
+
+  .print-total-card-row {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    padding: 5px 12px !important;
+    font-size: 11px !important;
+    border-top: 1px solid #cbd5e1 !important;
+  }
+
+  /* Table headers and metadata banners get a subtle clean off-white background */
+  thead,
+  thead tr,
+  th,
+  .bg-gray-100,
+  .bg-slate-100,
+  .bg-wood-100,
+  .bg-\[\#e0f2fe\],
+  tr.bg-gray-50 {
+    background-color: #f8fafc !important;
+    background: #f8fafc !important;
+    color: #000000 !important;
+  }
+
+  /* Clean solid borders for printing */
+  .border,
+  .border-t,
+  .border-b,
+  .border-r,
+  .border-l,
+  .border-gray-100,
+  .border-gray-200,
+  .border-gray-300,
+  .border-gray-400,
+  .border-wood-100,
+  .border-slate-200,
+  .divide-y > *,
+  td,
+  th {
+    border-color: #cbd5e1 !important;
+    border-width: 1px !important;
+  }
+
+  /* Crisp black text color for all typography */
+  h1, h2, h3, h4, h5, h6, strong, b, td, th, p, span, div, li, option, label {
+    color: #000000 !important;
+  }
+
+  /* Quantity badges render in clean crisp black text on light background */
+  .qty-data,
+  .qty-badge,
+  span.qty-data {
+    color: #000000 !important;
+    font-weight: 800 !important;
+    opacity: 1 !important;
+    background-color: #f1f5f9 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Accent text colors mapped cleanly for black/dark typography */
+  .text-amber-500,
+  .text-amber-400,
+  .text-wood-900,
+  .text-wood-800,
+  .text-wood-600,
+  .text-\[\#0f52ba\],
+  .text-\[\#1e3a8a\] {
+    color: #000000 !important;
+  }
+
+  /* Explicitly enforce display of print-only and print-visible elements */
+  .print-only,
+  .print-only-inline,
+  .print\:inline,
+  span[class*="print:inline"],
+  span.print\:inline {
+    display: inline !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+
+  .print-only-block,
+  .print\:block,
+  div[class*="print:block"],
+  p[class*="print:block"],
+  div.print\:block,
+  p.print\:block {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+
+  .print\:flex,
+  div[class*="print:flex"] {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+
+  /* Form elements border/background clean reset on printout */
+  #invoice-print-area input,
+  #invoice-print-area textarea,
+  #invoice-print-area select,
+  #receipt-print-area input,
+  #receipt-print-area textarea,
+  #receipt-print-area select,
+  #proforma-print-area input,
+  #proforma-print-area textarea,
+  #proforma-print-area select,
+  #bulk-print-area input,
+  #bulk-print-area textarea,
+  #bulk-print-area select,
+  #report-print-area input,
+  #report-print-area textarea,
+  #report-print-area select,
+  #print-area input,
+  #print-area textarea,
+  #print-area select {
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    outline: none !important;
+    color: #000000 !important;
+    font-weight: bold !important;
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    resize: none !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  /* Branded print header and footer styles */
+  .print-header {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2px solid #000000 !important;
+    padding-bottom: 12px;
+    margin-bottom: 24px;
+  }
+
+  .print-footer {
+    display: block !important;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: 8pt !important;
+    color: #475569 !important;
+    border-top: 1px solid #cbd5e1 !important;
+    padding-top: 8px;
+  }
+
+  .print-system-footer {
+    display: block !important;
+    margin-top: 24px;
+    padding-top: 10px;
+    border-top: 2px solid #000000 !important;
+    font-size: 8.5pt !important;
+    color: #334155 !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  /* Prevent awkward page breaks inside individual rows, but allow containers to paginate freely across multiple pages */
+  tr {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  #invoice-print-area,
+  #invoice-print-area > div,
+  #receipt-print-area,
+  #receipt-print-area > div,
+  #proforma-print-area,
+  #proforma-print-area > div,
+  #bulk-print-area,
+  #bulk-print-area > div,
+  #report-print-area,
+  #report-print-area > div,
+  #dashboard-print-area,
+  #documents-print-area,
+  #document-single-print-area,
+  #inventory-print-area,
+  #customers-print-area,
+  #employees-print-area,
+  #invoices-ledger-print-area,
+  #jobs-print-area,
+  #daily-work-print-area,
+  #settings-print-area,
+  #manual-print-area,
+  #fuel-print-area,
+  #fuel-single-print-area,
+  #tools-print-area,
+  #passwords-print-area,
+  #print-area,
+  #print-area > div,
+  .sweds-paper-invoice,
+  .bg-white {
+    page-break-inside: auto !important;
+    break-inside: auto !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+}
+
+/* ==========================================================
+   SWEDS WOOD PAPER INVOICE HIGH-FIDELITY OVERRIDES
+   ========================================================== */
+.sweds-paper-invoice {
+  background-color: #ffffff !important;
+  color: #1e3a8a !important;
+  border-color: #d1d5db !important;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.4), 0 8px 10px -6px rgba(0, 0, 0, 0.4) !important;
+}
+
+.sweds-paper-invoice * {
+  text-shadow: none !important;
+}
+
+.sweds-paper-invoice .bg-\[\#e0f2fe\] {
+  background-color: #f1f5f9 !important;
+  color: #000000 !important;
+}
+
+.sweds-paper-invoice .bg-\[\#38bdf8\] {
+  background-color: #e2e8f0 !important;
+  color: #000000 !important;
+}
+
+.sweds-paper-invoice .bg-white {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: none !important;
+  border-color: #9ca3af !important;
+}
+
+.sweds-paper-invoice .bg-slate-900 {
+  background-color: #0f172a !important;
+  color: #ffffff !important;
+}
+
+.sweds-paper-invoice .text-\[\#0f52ba\] {
+  color: #000000 !important;
+}
+
+.sweds-paper-invoice .text-\[\#1e3a8a\] {
+  color: #000000 !important;
+}
+
+.sweds-paper-invoice input,
+.sweds-paper-invoice textarea {
+  background-color: #fffbeb !important;
+  color: #1f2937 !important;
+  border: 1px solid #fcd34d !important;
+  border-radius: 0.25rem !important;
+}

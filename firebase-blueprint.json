@@ -1,0 +1,335 @@
+{
+  "entities": {
+    "inventory": {
+      "title": "Inventory Item",
+      "description": "Lumber, plywood, hardware, finishes and raw materials in stock",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "category": { "type": "string" },
+        "unit": { "type": "string" },
+        "currentStock": { "type": "number" },
+        "minStockThreshold": { "type": "number" },
+        "unitCost": { "type": "number" },
+        "materialCode": { "type": "string" },
+        "size": { "type": "string" },
+        "location": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "images": { "type": "array", "items": { "type": "string" } },
+        "lastUpdated": { "type": "string" },
+        "lastUpdatedTime": { "type": "string" },
+        "lastUpdatedTimestamp": { "type": "string" },
+        "lastMovementPurpose": { "type": "string" },
+        "lastModifiedBy": { "type": "string" }
+      },
+      "required": ["id", "name", "category", "unit", "currentStock"]
+    },
+    "customers": {
+      "title": "Customer",
+      "description": "Workshop client records",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "company": { "type": "string" },
+        "phone": { "type": "string" },
+        "email": { "type": "string" },
+        "address": { "type": "string" },
+        "notes": { "type": "string" },
+        "registrationDate": { "type": "string" }
+      },
+      "required": ["id", "name", "phone"]
+    },
+    "employees": {
+      "title": "Employee",
+      "description": "Carpenters, carvers, polishers, and staff",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "role": { "type": "string" },
+        "phone": { "type": "string" },
+        "email": { "type": "string" },
+        "status": { "type": "string" },
+        "baseSalary": { "type": "number" },
+        "dailyRate": { "type": "number" },
+        "hireDate": { "type": "string" },
+        "password": { "type": "string" },
+        "passwordUpdatedAt": { "type": "string" },
+        "passwordUpdatedBy": { "type": "string" }
+      },
+      "required": ["id", "name", "role"]
+    },
+    "jobs": {
+      "title": "Job",
+      "description": "Woodwork projects, commissions, quotes and order tracking",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "customerId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "status": { "type": "string" },
+        "startDate": { "type": "string" },
+        "dueDate": { "type": "string" },
+        "quoteAmount": { "type": "number" },
+        "laborCost": { "type": "number" },
+        "otherCosts": { "type": "number" }
+      },
+      "required": ["id", "title", "customerName", "status"]
+    },
+    "inventoryTransactions": {
+      "title": "Inventory Transaction",
+      "description": "Inwards lumber logs and outwards material consumption",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "itemId": { "type": "string" },
+        "itemName": { "type": "string" },
+        "type": { "type": "string" },
+        "quantity": { "type": "number" },
+        "unitCost": { "type": "number" },
+        "totalValue": { "type": "number" },
+        "previousBalance": { "type": "number" },
+        "newBalance": { "type": "number" },
+        "date": { "type": "string" },
+        "time": { "type": "string" },
+        "timestamp": { "type": "string" },
+        "purpose": { "type": "string" },
+        "recordedBy": { "type": "string" },
+        "referenceId": { "type": "string" }
+      },
+      "required": ["id", "itemId", "type", "quantity"]
+    },
+    "financialTransactions": {
+      "title": "Financial Transaction",
+      "description": "Workshop ledger incomes and expenditures",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "type": { "type": "string" },
+        "category": { "type": "string" },
+        "amount": { "type": "number" },
+        "quantity": { "type": "number" },
+        "unitCost": { "type": "number" },
+        "date": { "type": "string" },
+        "description": { "type": "string" }
+      },
+      "required": ["id", "type", "category", "amount", "date"]
+    },
+    "dailyWorkLogs": {
+      "title": "Daily Work Log",
+      "description": "Staff daily duty logs, progress reports, photos, and voice audio updates",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "employeeId": { "type": "string" },
+        "employeeName": { "type": "string" },
+        "jobId": { "type": "string" },
+        "jobTitle": { "type": "string" },
+        "date": { "type": "string" },
+        "timeStarted": { "type": "string" },
+        "timeEnd": { "type": "string" },
+        "location": { "type": "string" },
+        "comment": { "type": "string" },
+        "pictureUrl": { "type": "string" },
+        "voiceNoteUrl": { "type": "string" },
+        "voiceDurationSeconds": { "type": "number" },
+        "voiceMimeType": { "type": "string" }
+      },
+      "required": ["id", "employeeId", "date"]
+    },
+    "registrationRequests": {
+      "title": "Registration Request",
+      "description": "Staff account requests",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "status": { "type": "string" }
+      },
+      "required": ["id", "name", "email"]
+    },
+    "warningLetters": {
+      "title": "Warning Letter",
+      "description": "HR discipline records",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "employeeId": { "type": "string" },
+        "employeeName": { "type": "string" },
+        "date": { "type": "string" }
+      },
+      "required": ["id", "employeeId", "date"]
+    },
+    "savedInvoices": {
+      "title": "Saved Invoice",
+      "description": "Stored receipt and invoice records",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "invoiceNo": { "type": "string" },
+        "customerName": { "type": "string" },
+        "subtotal": { "type": "number" },
+        "status": { "type": "string" }
+      },
+      "required": ["id", "invoiceNo", "customerName"]
+    },
+    "paymentAuditLogs": {
+      "title": "Payment Audit Log",
+      "description": "Auditable log entries for all payment creation, modification, and deletion events",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "jobId": { "type": "string" },
+        "jobTitle": { "type": "string" },
+        "customerName": { "type": "string" },
+        "paymentId": { "type": "string" },
+        "action": { "type": "string" },
+        "amount": { "type": "number" },
+        "method": { "type": "string" },
+        "date": { "type": "string" },
+        "modifiedBy": { "type": "string" },
+        "timestamp": { "type": "string" }
+      },
+      "required": ["id", "jobId", "action", "amount", "timestamp"]
+    },
+    "officialDocuments": {
+      "title": "Official Document",
+      "description": "Contracts, forestry permits, NRA tax certificates, blueprints, agreements and official compliance records",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "referenceNumber": { "type": "string" },
+        "category": { "type": "string" },
+        "customerId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "jobId": { "type": "string" },
+        "jobTitle": { "type": "string" },
+        "issuingAuthority": { "type": "string" },
+        "issueDate": { "type": "string" },
+        "expiryDate": { "type": "string" },
+        "fileUrl": { "type": "string" },
+        "fileName": { "type": "string" },
+        "fileType": { "type": "string" },
+        "fileSize": { "type": "string" },
+        "confidentiality": { "type": "string" },
+        "status": { "type": "string" },
+        "description": { "type": "string" },
+        "uploadedBy": { "type": "string" },
+        "uploadedAt": { "type": "string" }
+      },
+      "required": ["id", "title", "referenceNumber", "category", "fileUrl", "uploadedBy"]
+    },
+    "fuelRequests": {
+      "title": "Fuel Request",
+      "description": "Diesel and Petrol requisitions, approvals, dispensing logs, and expenditure tracking",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "requestNo": { "type": "string" },
+        "fuelType": { "type": "string" },
+        "quantityLiters": { "type": "number" },
+        "unitCost": { "type": "number" },
+        "totalCost": { "type": "number" },
+        "equipmentOrVehicle": { "type": "string" },
+        "purpose": { "type": "string" },
+        "linkedJobId": { "type": "string" },
+        "linkedJobTitle": { "type": "string" },
+        "vendorOrStation": { "type": "string" },
+        "odometerOrHours": { "type": "string" },
+        "requestedById": { "type": "string" },
+        "requestedByName": { "type": "string" },
+        "requestedByRole": { "type": "string" },
+        "requestDate": { "type": "string" },
+        "requestTime": { "type": "string" },
+        "urgency": { "type": "string" },
+        "status": { "type": "string" },
+        "approvedBy": { "type": "string" },
+        "approvedAt": { "type": "string" },
+        "dispensedBy": { "type": "string" },
+        "dispensedAt": { "type": "string" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "lastUpdated": { "type": "string" }
+      },
+      "required": ["id", "requestNo", "fuelType", "quantityLiters", "requestedByName", "requestDate", "status"]
+    },
+    "workshopTools": {
+      "title": "Workshop Tool",
+      "description": "Power tools, hand tools, clamps, generators, and workshop equipment assets",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "toolCode": { "type": "string" },
+        "name": { "type": "string" },
+        "category": { "type": "string" },
+        "brandOrModel": { "type": "string" },
+        "serialNumber": { "type": "string" },
+        "quantityTotal": { "type": "number" },
+        "quantityAvailable": { "type": "number" },
+        "condition": { "type": "string" },
+        "status": { "type": "string" },
+        "assignedToId": { "type": "string" },
+        "assignedToName": { "type": "string" },
+        "assignedJobId": { "type": "string" },
+        "assignedJobTitle": { "type": "string" },
+        "location": { "type": "string" },
+        "purchaseDate": { "type": "string" },
+        "unitValue": { "type": "number" },
+        "lastServiceDate": { "type": "string" },
+        "nextServiceDate": { "type": "string" },
+        "notes": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "images": { "type": "array", "items": { "type": "string" } },
+        "lastUpdated": { "type": "string" },
+        "lastModifiedBy": { "type": "string" }
+      },
+      "required": ["id", "toolCode", "name", "category", "quantityTotal", "quantityAvailable", "status"]
+    },
+    "toolLogs": {
+      "title": "Tool Movement Log",
+      "description": "Issue, return, maintenance, and audit trail logs for workshop tools",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "toolId": { "type": "string" },
+        "toolName": { "type": "string" },
+        "toolCode": { "type": "string" },
+        "action": { "type": "string" },
+        "employeeId": { "type": "string" },
+        "employeeName": { "type": "string" },
+        "jobId": { "type": "string" },
+        "jobTitle": { "type": "string" },
+        "quantity": { "type": "number" },
+        "conditionAfter": { "type": "string" },
+        "date": { "type": "string" },
+        "time": { "type": "string" },
+        "notes": { "type": "string" },
+        "recordedBy": { "type": "string" }
+      },
+      "required": ["id", "toolId", "toolName", "action", "quantity", "date", "recordedBy"]
+    }
+  },
+  "firestore": {
+    "/inventory/{id}": { "schema": "inventory", "description": "Lumber, hardware and raw materials" },
+    "/customers/{id}": { "schema": "customers", "description": "Workshop client records" },
+    "/employees/{id}": { "schema": "employees", "description": "Craftsmen and staff directory" },
+    "/jobs/{id}": { "schema": "jobs", "description": "Commissions and woodwork projects" },
+    "/inventoryTransactions/{id}": { "schema": "inventoryTransactions", "description": "Material movement logs" },
+    "/financialTransactions/{id}": { "schema": "financialTransactions", "description": "Income and expense transactions" },
+    "/dailyWorkLogs/{id}": { "schema": "dailyWorkLogs", "description": "Artisan daily production reports" },
+    "/registrationRequests/{id}": { "schema": "registrationRequests", "description": "Staff account requests" },
+    "/warningLetters/{id}": { "schema": "warningLetters", "description": "HR discipline records" },
+    "/savedInvoices/{id}": { "schema": "savedInvoices", "description": "Official invoices and receipts" },
+    "/paymentAuditLogs/{id}": { "schema": "paymentAuditLogs", "description": "Payment modification audit trails" },
+    "/officialDocuments/{id}": { "schema": "officialDocuments", "description": "Official documents, contracts, permits, tax clearances, and blueprints vault" },
+    "/fuelRequests/{id}": { "schema": "fuelRequests", "description": "Diesel and Petrol fuel requisitions and dispensing vouchers" },
+    "/workshopTools/{id}": { "schema": "workshopTools", "description": "Workshop tools and equipment registry" },
+    "/toolLogs/{id}": { "schema": "toolLogs", "description": "Workshop tool checkout, return, and maintenance audit logs" }
+  }
+}

@@ -1,0 +1,106 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidDocId(id) {
+      return id is string && id.size() > 0 && id.size() <= 256;
+    }
+
+    match /test/connection {
+      allow get: if true;
+    }
+
+    match /inventory/{docId} {
+      allow list: if true;
+      allow get, delete: if isValidDocId(docId);
+      allow create, update: if isValidDocId(docId) && request.resource.data is map;
+    }
+
+    match /customers/{docId} {
+      allow list: if true;
+      allow get, delete: if isValidDocId(docId);
+      allow create, update: if isValidDocId(docId) && request.resource.data is map;
+    }
+
+    match /employees/{docId} {
+      allow list: if true;
+      allow get, delete: if isValidDocId(docId);
+      allow create, update: if isValidDocId(docId) && request.resource.data is map;
+    }
+
+    match /jobs/{docId} {
+      allow list: if true;
+      allow get, delete: if isValidDocId(docId);
+      allow create, update: if isValidDocId(docId) && request.resource.data is map;
+    }
+
+    match /inventoryTransactions/{docId} {
+      allow list: if true;
+      allow get, delete: if isValidDocId(docId);
+      allow create, update: if isValidDocId(docId) && request.resource.data is map;
+    }
+
+    match /financialTransactions/{docId} {
+      allow list: if true;
+      allow get, delete: if isValidDocId(docId);
+      allow create, update: if isValidDocId(docId) && request.resource.data is map;
+    }
+
+    match /dailyWorkLogs/{docId} {
+      allow list: if true;
+      allow get, delete: if isValidDocId(docId);
+      allow create, update: if isValidDocId(docId) && request.resource.data is map;
+    }
+
+    match /registrationRequests/{docId} {
+      allow list: if true;
+      allow get, delete: if isValidDocId(docId);
+      allow create, update: if isValidDocId(docId) && request.resource.data is map;
+    }
+
+    match /warningLetters/{docId} {
+      allow list: if true;
+      allow get, delete: if isValidDocId(docId);
+      allow create, update: if isValidDocId(docId) && request.resource.data is map;
+    }
+
+    match /savedInvoices/{docId} {
+      allow list: if true;
+      allow get, delete: if isValidDocId(docId);
+      allow create, update: if isValidDocId(docId) && request.resource.data is map;
+    }
+
+    match /paymentAuditLogs/{docId} {
+      allow list: if true;
+      allow get, delete: if isValidDocId(docId);
+      allow create, update: if isValidDocId(docId) && request.resource.data is map;
+    }
+
+    match /officialDocuments/{docId} {
+      allow list: if true;
+      allow get, delete: if isValidDocId(docId);
+      allow create, update: if isValidDocId(docId) && request.resource.data is map;
+    }
+
+    match /fuelRequests/{docId} {
+      allow list: if true;
+      allow get, delete: if isValidDocId(docId);
+      allow create, update: if isValidDocId(docId) && request.resource.data is map;
+    }
+
+    match /workshopTools/{docId} {
+      allow list: if true;
+      allow get, delete: if isValidDocId(docId);
+      allow create, update: if isValidDocId(docId) && request.resource.data is map;
+    }
+
+    match /toolLogs/{docId} {
+      allow list: if true;
+      allow get, delete: if isValidDocId(docId);
+      allow create, update: if isValidDocId(docId) && request.resource.data is map;
+    }
+  }
+}
